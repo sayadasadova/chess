@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Pink Chess</title>
+    <style>
+            body {background: paleturquoise;}
+            #letter {background: pink;}
+            #clk {background: pink;}
+            table { border-collapse: collapse;}
+            td { width: 70px; height: 70px;font-size: 2em; text-align: center; }
+            .white { background: white;}
+            .pink { background: pink;}
+        </style>
+</head>
+<body>  
+        <select id="letter"></select>
+        <select id="number"></select>
+        <button id="clk">Click</button>
+        <table id="chess"></table>
+     <script>
+         const chess = document.getElementById('chess')
+         const number = document.getElementById('number')
+         const clk = document.getElementById('clk')
+         const letter = document.getElementById('letter')
+
+            for (let a = 1; a <= 8; a++) {
+                number.innerHTML += `<option>${a}</option>`
+                letter.innerHTML += `<option value="${a}">&#${64 + a};</option>`
+            }
+
+            go(1, 2)
+
+            clk.onclick = function() {
+                go(number.value, letter.value)
+            }
+            function go(row, col) {
+                let kod = ''
+                for (let a = 0; a <= 8; a++) {
+                    let x = 1
+                    kod += '<tr>'
+                    for (let b = 0; b <= 8; b++) {
+                        let color = b == 0 || a==0 ? '' :
+                                    (a + b) % 2 ? 'pink' : 'white'
+                        let cell =  b  == 0 ? a :
+                                    a == 0 ? `&#${64 + b};` : 
+                                    a == row && b == col ? '♞' : 
+                                    Math.abs(a - row) == 1 && Math.abs(b - col) == 2 || 
+                                    Math.abs(a - row) == 2 && Math.abs(b - col) == 1 ? '*' : ''
+                        kod += `<td onclick="go(${a}, ${b})" class="${color}">${cell}</td>`
+                    }
+                    kod += '</tr>'
+                }
+                chess.innerHTML = kod
+            }
+     </script>
+</body>
+</html>
